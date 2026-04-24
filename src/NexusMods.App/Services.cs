@@ -142,6 +142,7 @@ public static class Services
         Games.Larian.BaldursGate3.Services.AddBaldursGate3(services);
         Games.CreationEngine.Services.AddCreationEngine(services);
         Games.MountAndBlade2Bannerlord.Services.AddMountAndBlade2Bannerlord(services);
+        Games.Sandfall.Expedition33.Services.AddExpedition33(services);
         return services;
     }
 }

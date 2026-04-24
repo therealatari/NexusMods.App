@@ -44,6 +44,7 @@
     <ItemGroup>
         <ProjectReference Include="..\NexusMods.Games.StardewValley\NexusMods.Games.StardewValley.csproj" />
         <ProjectReference Include="..\NexusMods.Games.RedEngine\NexusMods.Games.RedEngine.csproj" />
+        <ProjectReference Include="..\NexusMods.Games.Sandfall\NexusMods.Games.Sandfall.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -88,8 +89,7 @@
         </None>
     </ItemGroup>
 
-    <Target Name="CopyCustomContentOnPublish" AfterTargets="Publish"
-            Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifier)' == 'win-x86' Or '$(RuntimeIdentifier)' == 'win'">
+    <Target Name="CopyCustomContentOnPublish" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifier)' == 'win-x86' Or '$(RuntimeIdentifier)' == 'win'">
         <Copy SourceFiles="uninstall.bat" DestinationFolder="$(PublishDir)" />
     </Target>
 </Project>

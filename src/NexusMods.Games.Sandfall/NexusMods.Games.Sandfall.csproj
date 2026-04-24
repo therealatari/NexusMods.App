@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\NexusMods.Abstractions.Games.Diagnostics\NexusMods.Abstractions.Games.Diagnostics.csproj" />
+        <ProjectReference Include="..\NexusMods.Abstractions.Games\NexusMods.Abstractions.Games.csproj" />
+        <ProjectReference Include="..\NexusMods.Games.Generic\NexusMods.Games.Generic.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Remove="Resources\Expedition33\thumbnail.webp" />
+        <EmbeddedResource Include="Resources\Expedition33\thumbnail.webp" />
+        <None Remove="Resources\Expedition33\tile.webp" />
+        <EmbeddedResource Include="Resources\Expedition33\tile.webp" />
+    </ItemGroup>
+
+</Project>

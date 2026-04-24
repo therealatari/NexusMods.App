@@ -24,6 +24,7 @@ public record ExperimentalSettings : ISettings
     [
         GameId.From("StardewValley"),
         GameId.From("RedEngine.Cyberpunk2077"),
+        GameId.From("Sandfall.Expedition33"),
     ];
 
     public static ISettingsBuilder Configure(ISettingsBuilder settingsBuilder)

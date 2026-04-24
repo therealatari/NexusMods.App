@@ -93,4 +93,12 @@ public class Expedition33 : IGame, IGameData<Expedition33>
     {
         return new GamePath(LocationId.Game, "Expedition33_Steam.exe");
     }
+
+    // NOTE: GetLocalVersion is intentionally not overridden. The default
+    // implementation reads PE VERSION_INFO from the primary exe, but both
+    // Expedition33_Steam.exe and SandFall-Win64-Shipping.exe ship with
+    // completely empty version-info blocks (every field is null). The only
+    // meaningful version on disk is Steam's appmanifest `buildid` (an opaque
+    // 8-digit integer, not a semver). Once Nexus seeds FileHashes data for
+    // this game, vanity versions come through the normal pipeline.
 }

@@ -48,9 +48,17 @@ public class GameWidgetViewModel : AViewModel<IGameWidgetViewModel>, IGameWidget
                     {
                         await fileHashesService.GetFileHashesDb();
                         var locatorIds = installation.LocatorResult.LocatorIds.ToArray();
-                        if (!fileHashesService.TryGetVanityVersion((installation.LocatorResult.Store, locatorIds), out var vanityVersion))
-                            return Language.GameWidget_VersionUnknown;
-                        return $"Version: {vanityVersion.Value}";
+                        if (fileHashesService.TryGetVanityVersion((installation.LocatorResult.Store, locatorIds), out var vanityVersion))
+                            return $"Version: {vanityVersion.Value}";
+                        // Fall back to the game's own GetLocalVersion (typically reads ProductVersion
+                        // from the primary exe) when the FileHashes DB has no vanity data for this
+                        // game. Ignore a value of 0.0.0.0, which is what the default implementation
+                        // returns for exes with unpopulated VERSION_INFO blocks — that's worse than
+                        // showing "Unknown".
+                        var localVersion = installation.Game.GetLocalVersion(installation);
+                        if (localVersion.HasValue && localVersion.Value != new Version(0, 0, 0, 0))
+                            return $"Version: {localVersion.Value}";
+                        return Language.GameWidget_VersionUnknown;
                     })
                     .BindToVM(this, vm => vm.Version)
                     .DisposeWith(disposables);
